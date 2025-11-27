@@ -1,0 +1,11 @@
+flask
+flask-socketio
+faster-whisper
+happytransformer
+styleformer
+torch
+transformers
+sentencepiece
+numpy
+scipy
+soundfile

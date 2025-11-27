@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevForge: Intelligent Dictation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <header>
+            <div class="logo-area">
+                <h1>DevForge <span class="accent">Dictate</span></h1>
+                <p>Low-Latency Intelligent Speech Engine</p>
+            </div>
+            <div class="stats-card">
+                <span class="label">Processing Latency</span>
+                <span id="latency" class="value">0 ms</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="controls-bar">
+                <div class="select-wrapper">
+                    <label>Output Tone</label>
+                    <select id="tone">
+                        <option value="Neutral">Neutral (Correct Grammar)</option>
+                        <option value="Formal">Formal (Professional)</option>
+                        <option value="Casual">Casual (Raw Speed)</option>
+                    </select>
+                </div>
+                
+                <div class="actions">
+                    <button id="startBtn" class="btn primary">
+                        <span class="icon">🎙️</span> Start Recording
+                    </button>
+                    <button id="stopBtn" class="btn danger" disabled>
+                        <span class="icon">⏹</span> Stop & Process
+                    </button>
+                </div>
+                <div id="status" class="status-indicator">Ready</div>
+            </div>
+
+            <div class="workspace">
+                <!-- Input Section -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Raw Input (Live Preview)</h3>
+                        <button id="regenBtn" class="btn small">⚡ Fix & Regenerate</button>
+                    </div>
+                    <textarea id="rawText" placeholder="Start recording or type here..."></textarea>
+                </div>
+
+                <!-- Output Section -->
+                <div class="panel output-panel">
+                    <div class="panel-header">
+                        <h3>Final Polished Output</h3>
+                        <button id="copyBtn" class="btn small">📋 Copy</button>
+                    </div>
+                    <div id="finalText" class="output-content" contenteditable="true">
+                        <span class="placeholder">Result will appear here...</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
